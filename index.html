@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To 最爱的宝宝</title>
+    <style>
+        /* 基础页面设置 */
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #0f0f1b 100%);
+            color: #fff;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 90%;
+            width: 400px;
+            margin-top: 40px;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        /* 照片设置 */
+        .photo {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            margin-bottom: 20px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        /* 标题文字 */
+        h1 {
+            font-size: 22px;
+            color: #ffd700;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        /* 正文段落 */
+        p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #e0e0e0;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        /* 代码高亮 */
+        .code-block {
+            background: #0d0d0d;
+            padding: 10px;
+            border-radius: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            color: #4af626;
+            font-size: 13px;
+            text-align: left;
+            margin-top: 20px;
+            border-left: 4px solid #4af626;
+            overflow-x: auto;
+        }
+
+        /* 落款 */
+        .signature {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #a0a0a0;
+            font-style: italic;
+            text-align: right;
+        }
+
+        /* 雪花特效容器 */
+        #snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .snowflake {
+            position: absolute;
+            color: #fff;
+            font-size: 1em;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 雪花特效容器 -->
+    <div id="snow-container"></div>
+
+    <!-- 主要内容区域 -->
+    <div class="container">
+        <!-- 照片（请确保你的照片文件名是 photo.jpg 并放在同一个文件夹） -->
+        <img src="photo.jpg" alt="可爱的李嘉怡" class="photo">
+        
+        <h1>Merry Christmas, 宝宝</h1>
+        
+        <p>“This is a private channel for baobao. "(宝宝专属频道) 本程序由本人独家编写，无Bug，不宕机，有效期为：一辈子。圣诞快乐，我的女孩。</p>
+        
+        <p>之前我总觉得独自看风景也很酷，直到遇见你，才明白两个人牵手撞进晚风里，要比酷一万倍。你是我藏在心底的浪漫，也是我明目张胆的偏爱。</p>
+        
+        <p>别人送你苹果，我送你一段只为你运行的代码。李嘉怡，圣诞快乐。在未来的所有底层逻辑里，你都是我的最高优先级。在这个冬天彻底拥有你。你不用一直装坚强，在我这里，你永远有退路。</p>
+        
+        <div class="code-block">
+            <span style="color:#888;">// 我的底层逻辑</span><br>
+            int main() {<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;while(true) {<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf("我最喜欢你！\n");<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>
+            }
+        </div>
+        
+        <div class="signature">
+            ——你的专属恋人
+        </div>
+    </div>
+
+    <!-- 雪花特效脚本 -->
+    <script>
+        function createSnow() {
+            const snowContainer = document.getElementById('snow-container');
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.innerHTML = '❅'; // 可以换成 ❄ 或 * 
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.animationDuration = Math.random() * 3 + 2 + 's';
+            snowflake.style.opacity = Math.random() * 0.5 + 0.3;
+            snowflake.style.fontSize = Math.random() * 10 + 10 + 'px';
+            
+            snowContainer.appendChild(snowflake);
+            
+            // 动画结束后移除元素，防止页面卡顿
+            setTimeout(() => {
+                snowflake.remove();
+            }, 5000);
+        }
+
+        // 每 100 毫秒生成一片雪花
+        setInterval(createSnow, 100);
+    </script>
+</body>
+</html>
